@@ -1,0 +1,24 @@
+name: Admin CI/CD
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    # Backend Build Verification
+    - name: Build Admin Backend Docker Image
+      run: docker build ./backend -t admin-backend
+      
+    # Frontend Build Verification
+    - name: Build Admin Frontend Docker Image
+      run: docker build ./frontend -t admin-frontend
+
+    # Add deployment steps here (e.g. to Vercel or Render)
